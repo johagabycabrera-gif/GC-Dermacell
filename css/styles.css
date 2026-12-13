@@ -1,0 +1,738 @@
+/* ===== Variables: colores y letras de la marca ===== */
+:root {
+  /* Colores */
+  --crema: #fff3e4; /* fondo principal (igual que Andrea Salgado) */
+  --arena: #f1e2cb; /* fondo de bloques claros */
+  --salvia: #dfe7cc; /* verde de su uniforme, suavizado */
+  --cafe: #4a3223; /* bloques oscuros */
+  --cafe-hondo: #2f2016; /* pie de página */
+  --dorado: #9a7436; /* acentos y títulos (tono del logo) */
+  --dorado-claro: #d9bf8a; /* acentos sobre fondo oscuro */
+  --tinta: #33261b; /* texto */
+  --portada-texto: #f3e3c8; /* frase sobre el video */
+
+  /* Letras */
+  --serifa: "Cormorant Garamond", Garamond, Georgia, serif;
+  --cursiva: "Pinyon Script", "Snell Roundhand", cursive;
+  --maquina: "Courier Prime", "Courier New", monospace;
+
+  --barra-alto: 72px;
+  --ancho: 1040px;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--barra-alto);
+}
+
+body {
+  font-family: var(--serifa);
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--crema);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 3px;
+}
+
+/* ===== Botón (rectángulo crema con letra de máquina, como Andrea) ===== */
+.boton {
+  display: inline-block;
+  font-family: var(--maquina);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  padding: 0.85rem 1.6rem;
+  background: var(--crema);
+  color: var(--cafe);
+  border: 1px solid var(--dorado);
+  transition: background 0.2s, color 0.2s;
+}
+
+.boton:hover {
+  background: var(--dorado);
+  color: var(--crema);
+}
+
+.boton--oscuro {
+  background: var(--cafe);
+  color: var(--crema);
+  border-color: var(--cafe);
+}
+
+.boton--oscuro:hover {
+  background: var(--dorado);
+  border-color: var(--dorado);
+}
+
+.boton--grande {
+  font-size: 1.05rem;
+  padding: 1rem 2rem;
+}
+
+/* ===== Barra superior ===== */
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: var(--barra-alto);
+  background: var(--crema);
+  border-bottom: 1px solid rgb(154 116 54 / 0.25);
+}
+
+.barra__inner {
+  height: 100%;
+  width: min(100% - 2.5rem, 1200px);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.barra__logo img {
+  height: 58px;
+  width: auto;
+}
+
+.barra__nav {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  font-size: 1.15rem;
+}
+
+.barra__nav a:not(.boton):hover {
+  color: var(--dorado);
+}
+
+.barra__nav .boton {
+  font-size: 0.85rem;
+  padding: 0.65rem 1.2rem;
+}
+
+.barra__menu {
+  display: none;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.barra__menu span {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 1.5px;
+  background: var(--cafe);
+  transition: transform 0.25s;
+}
+
+.barra__menu span:first-child {
+  top: 17px;
+}
+
+.barra__menu span:last-child {
+  top: 26px;
+}
+
+.barra__menu[aria-expanded="true"] span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+
+.barra__menu[aria-expanded="true"] span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* ===== Portada con video (efecto LUM) ===== */
+.portada {
+  position: relative;
+  height: calc(100vh - var(--barra-alto));
+  height: calc(100svh - var(--barra-alto));
+  min-height: 460px;
+  max-height: 1100px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 1.5rem 16vh;
+  text-align: center;
+  background: #3a2c22 url("../assets/img/web/portada-espacios-poster.jpg") center / cover;
+}
+
+@media (min-width: 761px) and (min-aspect-ratio: 1/1) {
+  .portada {
+    background-image: url("../assets/img/web/portada-triptico-poster.jpg");
+  }
+}
+
+.portada__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.portada__capa {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.3);
+}
+
+.portada__contenido {
+  position: relative;
+  color: var(--portada-texto);
+}
+
+.portada h1 {
+  font-weight: 300;
+  font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 18px rgb(0 0 0 / 0.25);
+  margin-bottom: 1.1rem;
+}
+
+.portada__flecha {
+  display: inline-flex;
+  animation: flotar 2.4s ease-in-out infinite;
+}
+
+@keyframes flotar {
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+/* ===== ¡Hola, hola! ===== */
+.hola {
+  background: var(--crema);
+  padding: 4.5rem 1.5rem 5rem;
+  text-align: center;
+}
+
+.hola__inner {
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.hola__foto {
+  width: 168px;
+  height: 210px;
+  object-fit: cover;
+  object-position: center 20%;
+  margin: 0 auto 2rem;
+  border-radius: 999px 999px 0 0; /* arco, como la luz del logo */
+}
+
+.hola__titulo {
+  font-family: var(--cursiva);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 8vw, 4.6rem);
+  line-height: 1;
+  color: var(--dorado);
+  margin-bottom: 1.6rem;
+}
+
+.hola p + p {
+  margin-top: 1rem;
+}
+
+.hola__firma {
+  font-family: var(--maquina);
+  font-size: 0.95rem;
+  color: var(--dorado);
+  margin-top: 2rem !important;
+}
+
+/* ===== Bloques de servicio (estructura de Andrea Salgado) ===== */
+.bloque {
+  padding: 4.5rem 1.5rem;
+}
+
+.bloque--salvia {
+  background: var(--salvia);
+}
+
+.bloque--arena {
+  background: var(--arena);
+}
+
+.bloque--crema {
+  background: var(--crema);
+}
+
+.bloque--cafe {
+  background: var(--cafe);
+  color: var(--crema);
+}
+
+.bloque__inner {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 400px);
+  grid-template-areas:
+    "texto foto"
+    "boton foto";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.bloque__texto {
+  grid-area: texto;
+  max-width: 34rem;
+}
+
+.bloque__foto {
+  grid-area: foto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.bloque .boton {
+  grid-area: boton;
+  justify-self: start;
+  margin-top: 2.2rem;
+}
+
+.bloque__etiqueta {
+  font-family: var(--maquina);
+  font-size: 0.95rem;
+  color: var(--dorado);
+  margin-bottom: 0.6rem;
+}
+
+.bloque--cafe .bloque__etiqueta {
+  color: var(--dorado-claro);
+}
+
+.bloque__titulo {
+  text-wrap: balance;
+  margin-bottom: 1.6rem;
+  color: var(--dorado);
+}
+
+.bloque--cafe .bloque__titulo {
+  color: var(--crema);
+}
+
+/* Título en cursiva caligráfica (como "Undated Planner") */
+.bloque__titulo--cursiva {
+  font-family: var(--cursiva);
+  font-weight: 400;
+  font-size: clamp(3.4rem, 7.5vw, 5.4rem);
+  line-height: 1.05;
+}
+
+/* Título en mayúsculas grandes (como "TO DO LIST"), con la serifa del logo */
+.bloque__titulo--mayus {
+  font-family: var(--serifa);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+}
+
+.bloque__texto p:not(.bloque__etiqueta) + p {
+  margin-top: 1rem;
+}
+
+/* ===== Mi espacio ===== */
+.espacio {
+  background: var(--salvia);
+  padding: 4.5rem 1.5rem;
+}
+
+.espacio__inner {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 360px);
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.espacio__texto {
+  max-width: 30rem;
+}
+
+.espacio__marco {
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  aspect-ratio: 9 / 14;
+  background: var(--arena);
+}
+
+.espacio__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== Agenda ===== */
+.agenda {
+  background: var(--cafe);
+  color: var(--crema);
+  padding: 4.5rem 1.5rem;
+}
+
+.agenda__inner {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) 1fr;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.agenda__foto {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.agenda .bloque__etiqueta {
+  color: var(--dorado-claro);
+}
+
+.agenda .bloque__titulo {
+  color: var(--crema);
+}
+
+
+/* ===== Pie ===== */
+.pie {
+  background: var(--cafe-hondo);
+  color: rgb(255 243 228 / 0.7);
+  text-align: center;
+  padding: 3rem 1.5rem 6rem;
+  font-size: 1rem;
+}
+
+.pie img {
+  width: 200px;
+  height: auto;
+  margin: 0 auto 1.4rem;
+}
+
+/* ===== Lista de tratamientos dentro de un bloque ===== */
+.bloque__lista {
+  list-style: none;
+  margin-top: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.bloque__lista li {
+  padding-left: 1.4rem;
+  position: relative;
+}
+
+.bloque__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.68em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--dorado);
+}
+
+.bloque--cafe .bloque__lista li::before {
+  background: var(--dorado-claro);
+}
+
+/* ===== Instagram ===== */
+.insta {
+  background: var(--crema);
+  padding: 4.5rem 0;
+}
+
+.insta__cabecera,
+.insta__pie {
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.insta__cabecera p:last-child {
+  max-width: 34rem;
+}
+
+.insta__carrusel {
+  display: flex;
+  gap: 1.2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2rem max(1.5rem, calc((100% - var(--ancho)) / 2)) 1rem;
+  scrollbar-width: thin;
+}
+
+.insta__carrusel .instagram-media {
+  flex: 0 0 min(326px, 82vw);
+  min-width: 0 !important;
+  max-width: none !important;
+  width: min(326px, 82vw) !important;
+  margin: 0 !important;
+  scroll-snap-align: start;
+  background: var(--arena);
+  border: 0 !important;
+  border-radius: 6px !important;
+}
+
+/* Mientras carga Instagram, se ve un recuadro con el enlace */
+.insta__carrusel blockquote.instagram-media {
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  font-family: var(--maquina);
+  font-size: 0.9rem;
+  color: var(--dorado);
+}
+
+.insta__pie {
+  margin-top: 1.6rem;
+}
+
+/* ===== Agenda: ubicación y botones ===== */
+.agenda__lugar {
+  margin-top: 1rem;
+  font-family: var(--maquina);
+  font-size: 0.95rem;
+  color: var(--dorado-claro);
+}
+
+.agenda__horario {
+  margin-top: 0.3rem;
+  font-family: var(--maquina);
+  font-size: 0.95rem;
+  color: var(--dorado-claro);
+}
+
+.agenda__lugar a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.agenda__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+
+.boton--borde {
+  background: transparent;
+  color: var(--crema);
+  border-color: var(--dorado-claro);
+}
+
+/* ===== Instagram en la barra y el pie ===== */
+.barra__insta-texto {
+  display: none;
+}
+
+.barra__insta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pie__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  margin-bottom: 0.8rem;
+  color: var(--crema);
+}
+
+.pie__enlaces a:hover {
+  color: var(--dorado-claro);
+}
+
+/* ===== WhatsApp flotante ===== */
+.whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
+  transition: transform 0.2s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.06);
+}
+
+/* ===== Celular ===== */
+@media (max-width: 760px) {
+  :root {
+    --barra-alto: 64px;
+  }
+
+  body {
+    font-size: 1.15rem;
+  }
+
+  .barra__logo img {
+    height: 46px;
+  }
+
+  .barra__menu {
+    display: block;
+  }
+
+  .barra__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 1.3rem;
+    padding: 1.8rem 1.5rem 2.2rem;
+    background: var(--crema);
+    border-bottom: 1px solid rgb(154 116 54 / 0.25);
+    font-size: 1.3rem;
+  }
+
+  .barra__nav.abierto {
+    display: flex;
+  }
+
+  .barra__insta-texto {
+    display: inline;
+  }
+
+  .portada {
+    padding-bottom: 14vh;
+  }
+
+  .bloque,
+  .espacio,
+  .agenda {
+    padding: 3.5rem 1.4rem;
+  }
+
+  .bloque__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "texto"
+      "foto"
+      "boton";
+  }
+
+  .bloque__foto {
+    margin-top: 2rem;
+  }
+
+  .bloque__titulo--mayus {
+    font-size: clamp(1.75rem, 8.4vw, 2.4rem);
+    letter-spacing: 0;
+  }
+
+  .bloque .boton {
+    justify-self: stretch;
+    text-align: center;
+  }
+
+  .espacio__inner,
+  .agenda__inner {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+  }
+
+  .espacio__marco {
+    width: min(100%, 320px);
+    margin-inline: auto;
+  }
+
+  .agenda__foto {
+    order: 2;
+  }
+
+  .agenda__botones {
+    flex-direction: column;
+  }
+
+  .agenda .boton {
+    display: block;
+    text-align: center;
+  }
+
+  .insta {
+    padding: 3.5rem 0;
+  }
+
+  .insta__cabecera,
+  .insta__pie {
+    padding-inline: 1.4rem;
+  }
+
+  .insta__carrusel {
+    padding-inline: 1.4rem;
+  }
+}
+
+/* Menos movimiento si la persona lo pidió */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .portada__video,
+  .espacio__video {
+    display: none;
+  }
+
+  .portada__flecha {
+    animation: none;
+  }
+
+  .espacio__marco {
+    background: url("../assets/img/web/espacio-poster.jpg") center / cover;
+  }
+}

@@ -1,0 +1,18 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+.env
+capturas-temporales/
+
+# Videos originales de cámara (pesan 2 GB); la web usa assets/video-web/
+assets/videos/
+# Fotos originales; la web usa assets/img/web/
+assets/img/Gaby 31/
+# Videos finales en alta calidad (para redes)
+videos-finales/
+# Copia lista para subir a internet (se regenera)
+publicar/
+
+# Archivos temporales de Python
+__pycache__/
